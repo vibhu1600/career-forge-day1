@@ -1,3 +1,4 @@
+// Fix: JWT expiry changed from 30s to 2h for valid review sessions
 import jwt from "jsonwebtoken";
 
 const TEST_USER = {
