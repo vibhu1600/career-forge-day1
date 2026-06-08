@@ -1,12 +1,14 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 async function request(path, options = {}) {
+  const { headers: extraHeaders, ...restOptions } = options;
+
   const response = await fetch(`${API_URL}${path}`, {
     headers: {
       "Content-Type": "application/json",
-      ...options.headers
+      ...extraHeaders
     },
-    ...options
+    ...restOptions
   });
 
   const data = await response.json().catch(() => ({}));
